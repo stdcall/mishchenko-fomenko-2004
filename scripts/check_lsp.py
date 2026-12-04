@@ -30,10 +30,6 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from lint_typst import CITED, MARKUP, scan  # noqa: E402
 from project import stage  # noqa: E402
 
-# The whole book compiles in about two minutes here, much longer on a CI
-# runner that has to swap.
-WAIT = 1800
-
 REFERENCE = re.compile(r'@([a-z][\w-]*:[\w:.-]+)')
 # Wrappers of references of older setups; the book writes `@label`.
 LEGACY = re.compile(
@@ -135,7 +131,7 @@ def check(root=ROOT):
             process.stdin.flush()
             if request:
                 while True:
-                    reply = inbox.get(timeout=WAIT)
+                    reply = inbox.get(timeout=300)
                     if reply.get('id') == serial:
                         assert 'error' not in reply, reply
                         return reply.get('result')
@@ -166,8 +162,9 @@ def check(root=ROOT):
             open_document(first)
             send('workspace/executeCommand', {
                 'command': 'tinymist.focusMain', 'arguments': [str(first)]})
+            # The whole book compiles in about two minutes.
             while True:
-                event = events.pop(0) if events else inbox.get(timeout=WAIT)
+                event = events.pop(0) if events else inbox.get(timeout=300)
                 if event.get('method') == 'tinymist/compileStatus':
                     status = event['params']['status']
                     assert status != 'compileError', event
