@@ -148,6 +148,9 @@ def main():
         'corrections', 'clean', 'editor-prepare', 'editor-finish'])
     parser.add_argument('--force', action='store_true',
                         help='rebuild even when the PDF is current')
+    parser.add_argument('--no-lsp', action='store_true',
+                        help='check without the Tinymist test: it compiles '
+                        'the book once more, which a 16 GB runner cannot')
     args = parser.parse_args()
     os.chdir(ROOT)
     command = args.command
@@ -188,7 +191,8 @@ def main():
           thorough=command == 'check')
     if command == 'check':
         tests()
-        run([sys.executable, 'scripts/check_lsp.py'])
+        if not args.no_lsp:
+            run([sys.executable, 'scripts/check_lsp.py'])
         build_corrections()
 
 
