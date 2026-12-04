@@ -1,0 +1,208 @@
+[
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec03_PseudosphereDistance.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.UpperSheet.sq_fst",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.one_add_norm_mul_le",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.pairing_le_neg_one",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.pairing_eq_neg_one_iff",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.printed_formula_false",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.pairing_toProd",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.toProd_injective",
+   "MishchenkoFomenko.Sec03.PseudosphereDistance.book_inequality"
+  ],
+  "book": "§ 3, problem 3.2 з) (p. 21), as corrected: the length ρ of the segment of a line joining the points a, b of the upper half of the pseudosphere <x, x> = -1 in the pseudo-Euclidean space with ds^2 = -dt^2 + dx^2 + dy^2 satisfies ch ρ = -<a, b> (printed: ch ρ = <a, b>). In R × V for a real inner product space V, with <(t, v), (s, w)> = -ts + (v, w) and the upper half <a, a> = -1, t > 0 (V = R^2 is R^3_1, V = R^n gives R^(n+1)_1): 1 + |v| |w| ≤ ts; <a, b> ≤ -1 (the reverse Cauchy-Schwarz inequality: -<a, b> ≥ 1, as a hyperbolic cosine must be); <a, b> = -1 exactly when a = b (ρ = 0 only for a = b); ch ρ ≠ <a, b> for every real ρ and all a, b of the upper half, so the printed formula never holds; the first two statements also in the coordinates (t, x, y) of R^3_1 with <p, q> = -tt' + xx' + yy'.",
+  "limitations": "The induced metric of the pseudosphere, its lines and the length of their segments are not formalized, so the formula ch ρ = -<a, b> itself is not proved; it is checked in checks/sage/section-03.py along a geodesic and against the half-plane model. Proved is the inequality that makes the formula meaningful and its equality case.",
+  "passages": [
+   "pr:pseudosphere-metric"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec06_NormalCurvaturesSum.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.sum_cos_double",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.sum_cos_sq",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.sum_sin_sq",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.sum_normalCurvature",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.printed_m_one_iff",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.not_sumClaim_one",
+   "MishchenkoFomenko.Sec06.NormalCurvaturesSum.sumClaim_iff"
+  ],
+  "book": "§ 6, problem 6.48 (p. 50; no answer printed), as corrected: for m ≥ 2 the normal curvatures k_1, ..., k_m of a surface in m directions dividing the plane into angles π/m sum to mH/2, where H is the sum of the principal curvatures κ1 + κ2 (the convention of p. 45). With the directions φ + jπ/m (j < m) measured from the first principal direction and Euler's formula k(θ) = κ1 cos^2 θ + κ2 sin^2 θ: Σ_{j<m} cos(2φ + 2πj/m) = 0 (the m-th roots of unity sum to 0), Σ_{j<m} cos^2(φ + jπ/m) = Σ_{j<m} sin^2(φ + jπ/m) = m/2, hence Σ_{j<m} k(φ + jπ/m) = mH/2 for every m ≥ 2 and all φ, κ1, κ2. For m = 1 (not excluded by the printed text) the sum is k(φ), equal to H/2 for every φ exactly when κ1 = κ2 (an umbilic point), so the printed statement is false (m = 1, κ1 = 1, κ2 = 0, φ = 0); the statement holds for all κ1, κ2, φ exactly when m ≠ 1.",
+  "limitations": "Euler's formula for the normal curvature (from the second fundamental form in the principal directions) is the input of the proof, not proved; surfaces, principal directions and curvatures are not formalized. The case m = 0 (no directions) holds trivially and is not a case of the book.",
+  "passages": [
+   "pr:normal-curvatures-sum"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec07_BallSpace.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec07.BallSpace.norm_toBall_sq",
+   "MishchenkoFomenko.Sec07.BallSpace.norm_toSpace_sq",
+   "MishchenkoFomenko.Sec07.BallSpace.norm_toBall_lt",
+   "MishchenkoFomenko.Sec07.BallSpace.toSpace_toBall",
+   "MishchenkoFomenko.Sec07.BallSpace.toBall_toSpace",
+   "MishchenkoFomenko.Sec07.BallSpace.ballHomeomorph",
+   "MishchenkoFomenko.Sec07.BallSpace.ballHomeomorph_apply",
+   "MishchenkoFomenko.Sec07.BallSpace.ballHomeomorph_symm_apply",
+   "MishchenkoFomenko.Sec07.BallSpace.toSpace_apply",
+   "MishchenkoFomenko.Sec07.BallSpace.toBall_apply",
+   "MishchenkoFomenko.Sec07.BallSpace.printed_not_inverse",
+   "MishchenkoFomenko.Sec07.BallSpace.signFixed_inverse_iff"
+  ],
+  "book": "§ 7, problem 7.8 (p. 52), as corrected: y^k = εx^k/√(ε^2 - (x^1)^2 - ... - (x^n)^2) and x^k = εy^k/√(ε^2 + (y^1)^2 + ... + (y^n)^2) are mutually inverse diffeomorphisms of R^n and the open ball of radius ε centred at 0 (printed without the factor ε and with the signs + ... - in the second radicand). In a real normed space E, for ε > 0: the second map takes E into the open ball |x| < ε, the composites are the identities of E and of the ball, and both maps are continuous, giving a homeomorphism of the ball onto E; for E = EuclideanSpace R (Fin n) the coordinates of the maps are the formulas of the book. The printed pair is not mutually inverse (n = 2, ε = 1, x = (1/2, 1/2)); with the signs fixed but without the factor ε the second map inverts the first on the ball exactly when ε = 1 (E ≠ 0).",
+  "limitations": "Smoothness of the maps is not proved (the calculus of mathlib is not used), so of «diffeomorphism» only the homeomorphism given by the mutually inverse formulas is established. The printed formula with mixed signs is refuted for n = 2 only, as in checks/sage/section-07.py.",
+  "passages": [
+   "pr:ball-space-diffeomorphism"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec15_CriticalPoints.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec15.CriticalPoints.fourth_powers_sub",
+   "MishchenkoFomenko.Sec15.CriticalPoints.fDeriv_eq_zero_iff",
+   "MishchenkoFomenko.Sec15.CriticalPoints.criticalSet_eq",
+   "MishchenkoFomenko.Sec15.CriticalPoints.criticalSet_ncard",
+   "MishchenkoFomenko.Sec15.CriticalPoints.gradRe_zeros",
+   "MishchenkoFomenko.Sec15.CriticalPoints.gradIm_zeros",
+   "MishchenkoFomenko.Sec15.CriticalPoints.printed_point_not_critical"
+  ],
+  "book": "§ 15, problem 15.18 р) (p. 103) and its answer (p. 309), as corrected: for f(z) = 1/z^3 - 1/(z - i)^3, f'(z) = -3/z^4 + 3/(z - i)^4 (printed: -3/z^4 + 1/(z - i)^4 with four zeros), and the singular points of the flows grad Re f, grad Im f other than the poles 0 and i are i/2, (-1 + i)/2, (1 + i)/2. With f' as in the corrected answer: z^4 - (z - i)^4 = 4i (z - i/2)(z - (1 + i)/2)(z - (-1 + i)/2); for z ≠ 0, i, f'(z) = 0 exactly at the three points; the set {z ≠ 0, i : f'(z) = 0} equals {i/2, (-1 + i)/2, (1 + i)/2} and has exactly three elements; it is also the zero set off the poles of grad Re f = (Re f', -Im f') and of grad Im f = (Im f', Re f'); the first printed point i∜3/(∜3 - 1) is not a zero of f'.",
+  "limitations": "The derivative of f and the Cauchy-Riemann form of the two gradients are taken from the corrected answer, not proved (complex differentiation is not formalized here; f' is checked symbolically in checks/sage/section-15.py). The indices, the behaviour at infinity and the phase portraits are not covered; of the four printed points only the first is refuted here.",
+  "passages": [
+   "pr:analytic-gradient-flows",
+   "ans:analytic-gradient-flows"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec21_KleinBottleImmersion.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.sq_add_sq_eq",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.sq_add_sq_le",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.sq_add_sq_eq_iff",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.cos_two_mul_v₀",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.isGreatest_sq_add_sq",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.f_sq_add_g_sq",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.abs_f_le",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.rho_ne_zero",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.exists_singular",
+   "MishchenkoFomenko.Sec21.KleinBottleImmersion.r_add_two_pi_neg"
+  ],
+  "book": "§ 21, problem 21.4 b) (p. 160), as corrected: the parametrization r_a(u, v) = ((a + f) cos u, (a + f) sin u, g), f = cos(u/2) sin v - sin(u/2) sin 2v, g = sin(u/2) sin v + cos(u/2) sin 2v, of the Klein bottle in R^3 is an immersion for |a| > 5/4 (printed: for every real a). Proved: sin^2 v + sin^2 2v = 25/16 - (cos 2v + 1/4)^2, so sin^2 v + sin^2 2v ≤ 25/16 with equality exactly when cos 2v = -1/4, and 25/16 is the greatest value; f^2 + g^2 = sin^2 v + sin^2 2v, so |f| ≤ 5/4 and ρ = a + f (the distance from the z-axis up to sign) never vanishes when |a| > 5/4; for |a| ≤ 5/4 there are u, v with ρ = 0, cos 2v = -1/4 and sin 2v (1 + 4 cos 2v) = 0; r_a(u + 2π, -v) = r_a(u, v) (the Klein bottle gluing).",
+  "limitations": "The differential geometry is not formalized: the partial derivatives of r_a and the cross product r_u × r_v = (ρ g_v, g_u f_v - f_u g_v, -ρ f_v) in the cylindrical frame, with g_u f_v - f_u g_v = sin 2v (1 + 4 cos 2v)/4 and (f_v, g_v) ≠ 0, which reduce the immersion condition to the statements proved here, are checked in checks/sage/section-21.py only; so it is not proved here that r_a is an immersion for |a| > 5/4, nor that the points found for |a| ≤ 5/4 are singular. Problem 21.4 a) is not covered.",
+  "passages": [
+   "pr:klein-bottle-immersions"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec23_ProjectiveTriangulation.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_isTriangulation",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_edges",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_links",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_isClosedSurface",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_euler",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_tri01",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.printed_not_regular",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_isTriangulation",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_edges",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_links",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_isClosedSurface",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_euler",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_regular",
+   "MishchenkoFomenko.Sec23.ProjectiveTriangulation.corrected_simple"
+  ],
+  "book": "§ 23, problem 23.4 b) (p. 166), its answer (p. 356) and fig. 157, as corrected: a regular triangulation of the projective plane with 6 vertices (any two triangles do not meet, or meet in one common edge or one common vertex). The figure is encoded as a cell complex: vertices, edges with their ends (parallel edges allowed), triangles with their sides. The printed figure has two edges 1 2 (the top and bottom side, the left and right side) and the triangles 1 2 3, 1 2 4, 1 2 5, 1 2 6, 1 3 6, 2 3 4, 1 4 5, 2 5 6, 3 5 6, 3 4 5; the corrected one replaces the left and right side by the edge 4 6 and the triangles 1 2 4, 1 2 6 by 1 4 6, 2 4 6. Proved by decide: both are triangulated closed surfaces (every edge is a side of exactly two triangles, the link of every vertex is one cycle) with V = 6, E = 15, F = 10, χ = 1; the corrected one is regular (any two triangles have at most one common vertex, or two common vertices and exactly one common side) and has no two edges with the same ends (its edges are all 15 pairs of vertices); the printed one is not regular: its triangles 1 2 3 and 1 2 4 have the common vertices 1, 2 and no common side.",
+  "limitations": "That the encoded complexes are the printed and the corrected drawing is read off the figure, as in checks/sage/section-23.py, which also checks the drawings as plane discs and their gluing; that a closed surface with χ = 1 is the projective plane (the classification of surfaces; the homology is computed in the Sage check) is not proved here. Problems 23.4 a), 23.5 and the other figures of § 23 are not covered.",
+  "passages": [
+   "pr:minimal-vertex-triangulations",
+   "ans:minimal-vertex-triangulations",
+   "fig:projective-triangulation"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec28_EvenSpaceForms.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.det_sub_one_eq_zero",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.exists_fixed",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.det_eq_one_or_neg_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.eq_one_or_neg_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.sqrt3_sq",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.R_mul_transpose",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.R_det",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.R_sq",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.R_cube",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.det_R_sub_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.det_R_mul_R_sub_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.fromBlocks_sub_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.g_mem",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.g_cube",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.g_ne_one",
+   "MishchenkoFomenko.Sec28.EvenSpaceForms.g_free"
+  ],
+  "book": "§ 28, problem 28.21 a) (p. 193), as corrected: a compact closed Riemannian manifold of even dimension n and constant positive curvature γ is isometric to S^n or RP^n of radius 1/sqrt γ (printed: of any dimension). Such a manifold is S^n/Γ for a group Γ ⊂ O(n + 1) acting freely on S^n; proved for real m × m matrices (Fin m): for odd m an orthogonal matrix A with det A = 1 has det(A - E) = 0 and a nonzero fixed vector (eigenvalue 1); the determinant of an orthogonal matrix is ±1; a set Γ of orthogonal matrices closed under products, every element of which other than E fixes no nonzero vector, consists of E and -E only (m = n + 1 odd), so S^n/Γ is S^n or RP^n. Against the printed reading (n = 3): g = diag(R(2π/3), R(2π/3)) lies in SO(4), g^3 = E, g ≠ E, and neither g nor g^2 fixes a nonzero vector of R^4, so Z_3 = {E, g, g^2} acts freely on S^3 and is not contained in {E, -E}.",
+  "limitations": "Not formalized: that a compact manifold of constant curvature γ > 0 is S^n/Γ of radius 1/sqrt γ with Γ ⊂ O(n + 1) finite and acting freely (the Killing-Hopf theorem), that S^n/{E, -E} is RP^n, and that the lens space S^3/Z_3 (fundamental group of order 3) is isometric neither to S^3 nor to RP^3 (Ratcliffe, Foundations of Hyperbolic Manifolds, § 8.2). No mathlib lemma on the fixed vector of a rotation in odd dimension was found at the pinned commit; it is proved here from the determinant. Problem 28.21 b) is not covered.",
+  "passages": [
+   "pr:constant-positive-curvature"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec33_IndexTwo.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec33.IndexTwo.normal_of_index_eq_two",
+   "MishchenkoFomenko.Sec33.IndexTwo.card_eq_two",
+   "MishchenkoFomenko.Sec33.IndexTwo.card_zmod_two",
+   "MishchenkoFomenko.Sec33.IndexTwo.nonempty_mulEquiv",
+   "MishchenkoFomenko.Sec33.IndexTwo.index_ne_two_of_odd",
+   "MishchenkoFomenko.Sec33.IndexTwo.index_ne_two",
+   "MishchenkoFomenko.Sec33.IndexTwo.hom_eq_one",
+   "MishchenkoFomenko.Sec33.IndexTwo.orientation_character_trivial",
+   "MishchenkoFomenko.Sec33.IndexTwo.printed_false"
+  ],
+  "book": "§ 33, problem 33.28 (p. 222), as corrected: if π_1(M^n) = 0, or π_1(M^n) is a simple group other than Z_2, or a finite group of prime order p ≠ 2, then M^n is orientable (printed: any simple group). For an arbitrary group G in the role of π_1(M^n), with Z_2 = Multiplicative (ZMod 2): a subgroup of index 2 is normal; a simple group with a subgroup of index 2 has order 2 and is isomorphic to Z_2; a group of odd order has no subgroup of index 2; hence a trivial group, a simple group of order ≠ 2 and a group of prime order p ≠ 2 have no subgroup of index 2, and every homomorphism of such a group to Z_2 (the orientation character) is trivial. The printed reading fails: Z_2 = π_1(RP^2) is simple and its trivial subgroup has index 2.",
+  "limitations": "The topology is not formalized: that M^n is orientable if and only if its orientation character π_1(M^n) → Z_2 is trivial (tom Dieck, Algebraic Topology, (16.2.2)), and that RP^2 is not orientable (problem 33.15). Mathlib's Subgroup.normal_of_index_eq_two is not imported; its short proof is repeated.",
+  "passages": [
+   "pr:orientability-fundamental-group"
+  ]
+ },
+ {
+  "file": "checks/lean/MishchenkoFomenko/Sec36_SymmetricPower.lean",
+  "declarations": [
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_X_iff",
+   "MishchenkoFomenko.Sec36.SymmetricPower.eventually_ne",
+   "MishchenkoFomenko.Sec36.SymmetricPower.t1Space",
+   "MishchenkoFomenko.Sec36.SymmetricPower.not_t2Space",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_kind",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_singleton_a",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_singleton_b",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_singleton_c",
+   "MishchenkoFomenko.Sec36.SymmetricPower.continuous_lev",
+   "MishchenkoFomenko.Sec36.SymmetricPower.lev_pos",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_singleton_of_lev_ne_zero",
+   "MishchenkoFomenko.Sec36.SymmetricPower.eq_of_lev_eq_zero",
+   "MishchenkoFomenko.Sec36.SymmetricPower.encard_triple_le",
+   "MishchenkoFomenko.Sec36.SymmetricPower.mem_preimage_Cset",
+   "MishchenkoFomenko.Sec36.SymmetricPower.tendsto_pi3",
+   "MishchenkoFomenko.Sec36.SymmetricPower.not_inC_x123",
+   "MishchenkoFomenko.Sec36.SymmetricPower.not_isClosed_Cset",
+   "MishchenkoFomenko.Sec36.SymmetricPower.lev_of_inC",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isClosed_Lev",
+   "MishchenkoFomenko.Sec36.SymmetricPower.preimage_subset_Lev",
+   "MishchenkoFomenko.Sec36.SymmetricPower.kinds_eq",
+   "MishchenkoFomenko.Sec36.SymmetricPower.kinds_eq₂",
+   "MishchenkoFomenko.Sec36.SymmetricPower.kindsInC_of_inC",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isOpen_near",
+   "MishchenkoFomenko.Sec36.SymmetricPower.not_mem_closure_of_near",
+   "MishchenkoFomenko.Sec36.SymmetricPower.inC_x13",
+   "MishchenkoFomenko.Sec36.SymmetricPower.inC_x23",
+   "MishchenkoFomenko.Sec36.SymmetricPower.isClosed_preimage_Cset",
+   "MishchenkoFomenko.Sec36.SymmetricPower.exists_not_isOpen",
+   "MishchenkoFomenko.Sec36.SymmetricPower.not_isQuotientMap_pi3"
+  ],
+  "book": "§ 36, problem 36.19 (p. 238), as corrected: for a T1-space X the map π_n : X^n → exp_n X, (x_1, ..., x_n) ↦ {x_1, ..., x_n}, is continuous, and for Hausdorff X a quotient map (printed: a quotient map for every T1-space). The counterexample of the correction (n = 3) is formalized: X = {x_1, x_2, x_3} ∪ {a_k, b_k, c_k | k ∈ N}, the open sets are those which with x_1 or x_2 contain all a_k from some k on and with x_3 all b_k, c_k from some k on; exp X is the set of nonempty closed subsets with the Vietoris topology generated by the sets O<U_1, ..., U_n> (U_i open), exp_3 X its subsets with at most 3 points with the induced topology; C = {{a_k, b_k, c_k}} ∪ {{x_1, x_3}, {x_2, x_3}}. Proved: X is T1 and not Hausdorff; {a_k, b_k, c_k} tends to {x_1, x_2, x_3}, which is not in C, so C is not closed in exp_3 X; π_3^(-1)(C) is closed in X^3 (via the continuous level a_k, b_k, c_k ↦ 1/(k + 1), x_i ↦ 0 and a finite check by decide over the kinds of points near x_1, x_2, x_3); hence V = exp_3 X \\ C is not open while π_3^(-1)(V) is open, and π_3 is not a quotient map.",
+  "limitations": "Only the refutation of the printed claim is formalized. Not proved here: the continuity of π_n for T1-spaces and the corrected claim, that for Hausdorff X the map π_n is continuous and closed, hence a quotient map (Engelking, General Topology, problem 2.7.20 (b), (c)); problem 36.14 (the sets O<U_1, ..., U_k> form a base; here they generate the topology) and problem 36.23.",
+  "passages": [
+   "pr:pin-quotient"
+  ]
+ }
+]

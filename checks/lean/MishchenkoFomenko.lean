@@ -1,0 +1,10 @@
+-- Lean checks of the book; one file per statement in MishchenkoFomenko/.
+import MishchenkoFomenko.Sec03_PseudosphereDistance
+import MishchenkoFomenko.Sec06_NormalCurvaturesSum
+import MishchenkoFomenko.Sec07_BallSpace
+import MishchenkoFomenko.Sec15_CriticalPoints
+import MishchenkoFomenko.Sec21_KleinBottleImmersion
+import MishchenkoFomenko.Sec23_ProjectiveTriangulation
+import MishchenkoFomenko.Sec28_EvenSpaceForms
+import MishchenkoFomenko.Sec33_IndexTwo
+import MishchenkoFomenko.Sec36_SymmetricPower

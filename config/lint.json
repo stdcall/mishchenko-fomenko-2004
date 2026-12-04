@@ -1,0 +1,22 @@
+{
+  "max_line_length": 80,
+  "chapter_files": "content/a?[0-9]{2}(?:-[0-9]{2})?-[a-z0-9-]+\\.typ",
+  "cited_helpers": [],
+  "literal_references": {
+    "content/32-homotopy-theory.typ": {
+      "пример 3-мерного": "a dimension, not a reference to an example"
+    },
+    "content/a36-general-topology.typ": {
+      "#run-in[Лемма 1]": "a local lemma of answer 36.16, numbered within the answer as printed",
+      "#run-in[Лемма 2]": "a local lemma of answer 36.16, numbered within the answer as printed",
+      "Лемма 2 доказана": "a local lemma of answer 36.16, numbered within the answer as printed",
+      "По лемме 2": "a local lemma of answer 36.16, numbered within the answer as printed"
+    }
+  },
+  "local_markup": {
+    "content/a29-vector-fields-more.typ": {
+      "#answer[@pr:rot-equation][#box(width: 1fr)[": "answer 29.10: the items stand in lines under the first one, hanging after the number as printed; the only such answer in the book"
+    }
+  },
+  "literal_formula_numbers": false
+}
