@@ -43,11 +43,19 @@ jobs:
           with open(os.environ['GITHUB_PATH'], 'a') as stream:
               stream.write(str(target)+'\n')
       - name: Check and build
-        # The full build needs more memory than the runner has: add swap.
+        # A full compile of the book takes about 22 GB, more than the
+        # runner's 16 GB: add swap, on the larger temporary disk if there is
+        # one.
         run: |
           set -euo pipefail
-          check_swap="$RUNNER_TEMP/mishchenko-fomenko-2004.swap"
-          sudo fallocate -l 8G "$check_swap"
+          df -h / /mnt || true
+          swap_dir="$RUNNER_TEMP"
+          mnt_kib="$(df -k --output=avail /mnt 2>/dev/null | tail -1 | tr -d ' ')"
+          if [ "${mnt_kib:-0}" -ge $((24 * 1024 * 1024)) ]; then
+            swap_dir=/mnt
+          fi
+          check_swap="$swap_dir/mishchenko-fomenko-2004.swap"
+          sudo fallocate -l 20G "$check_swap"
           sudo chmod 600 "$check_swap"
           sudo mkswap "$check_swap"
           sudo swapon "$check_swap"
